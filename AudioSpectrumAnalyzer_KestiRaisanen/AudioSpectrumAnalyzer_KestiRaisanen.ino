@@ -31,7 +31,7 @@ unsigned long buttonPressTime = 0;
 bool peakHoldMode = false;
 
 
-int mode = 0
+int mode = 0;
 uint16_t barColor;
 uint16_t backgroundColor;
 uint16_t peakColor = matrix.Color(255,40,0);
