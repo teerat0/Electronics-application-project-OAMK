@@ -62,6 +62,11 @@ void initScreens(){
 
 }
 
+void init_IdleTimers(){
+  lastAudioTime = millis();
+  idleStartTime = millis();
+}
+
 void initADC(){
 
   ADMUX = (1 << REFS0);
@@ -213,8 +218,12 @@ void updateScreens()
     else ledHeights[i] = newHeight;
 
     for(int y=0;y<ledHeights[i];y++){
-      if (displayMode == 0) {
-        matrix.drawPixel(i, 7-y, barColor);
+      if (displayMode == 0) {  
+      uint16_t color = 0;
+      if(y < 7) color = matrix.Color(255, 200, 0);
+      else           color = matrix.Color(255, 0, 0);
+      matrix.drawPixel(i, 7-y, color);
+      
       } else if (displayMode == 2) {
         matrix.drawPixel(i, y, barColor);
       }
@@ -294,8 +303,7 @@ void drawVU(int vuHeight) {
 void setup() {
   initScreens();
   initADC();
-  lastAudioTime = millis();
-  idleStartTime = millis(); 
+  init_IdleTimers();
 }
  
 void loop() {
