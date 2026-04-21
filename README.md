@@ -1,6 +1,6 @@
-# Electronics-application-project (Group 02, Eemeli Kesti, Tommi Räisänen)
+# Electronics-application-project (Group 02, Eemeli Kesti, Tommi Räisänen | Oulu University of Applied Sciences)
 
-### This project implements a Atmega328p powered audio spectrum analyzer. Audio signals from a source such as a PC will be sampled by the microcontroller and displayed on four 8x8 NeoMatrix LED displays, as well as forwarded to an external speaker system for audio playback.  
+### This project implements an Atmega328p powered audio spectrum analyzer. Audio signals from a source such as a PC will be sampled by the microcontroller and displayed on four 8x8 NeoMatrix LED displays, as well as forwarded to an external speaker system for audio playback.  
 
 ## Feature list:
 * MCU (Atmega328p) for sampling and calculating FFT / controlling displays.
@@ -11,7 +11,7 @@
 * 3D-printed exclosure 
 * Custom PCB with power supplies for both the MCU/Matrixes (12v -> 5v) and amplifier board (12v -> 10v)
 
-![Flowchart](docs/Audio_spectrum_analyzer_lohkokaavio.png)
+![Flowchart](docs/flowchart.png)
 
 ## Prototype
 
@@ -25,7 +25,7 @@ While working on the prototype, we got the idea to implement a speaker system di
 ![Prototype](docs/prototype.jpg)
 
 ## Programming
-
+The program was written in Arduino IDE, and the essential libraries used are arduinoFFT for calculating the fast fourier transforms, and AdaFruit NeoMatrix for controlling the matrixes. It is heavily base on the example [project](https://projecthub.arduino.cc/shajeeb/32-band-audio-spectrum-visualizer-analyzer-924af5), with the only major differences being the matrix library used since we opted for a different kind of display.
 
 
 ## Schematic and PCB design 
@@ -36,3 +36,16 @@ For the power supplies, we decided on an AP64500-buck regulator for the LED pane
 
 ![Schematic](docs/schematic.png)
 ![PCB](docs/pcb.png)
+
+
+## Conclusions and thoughts
+
+We both think that the project was a success, especially from the circuit standpoint, since we didn't have much experience in that field. We had a small design flaw in the circuit,  where we routed the signal pins wrongly on out PJ324M 3.5mm jack. The signal pins are routed from pins 3 and 4, where they should actually be routed from pins 2 and 4. Thankfully we could modify the final pcb and fix this issue.
+![Headphone jack](docs/image.png)
+
+We're happy with the final product, it turned out visually nice, and fully functional.
+
+Pictures of final device below.
+
+![finalproduct](docs/1.jpg)
+![finalproduct](docs/1.png)
